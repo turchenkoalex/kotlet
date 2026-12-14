@@ -16,13 +16,13 @@ fun main() {
             path = "/prometheus"
         }
 
-        get("/", { call ->
+        get("/") { call ->
             call.rawResponse.contentType = "text/html"
             call.respondText(
                 "Open <a href=\"http://localhost:8080/prometheus\">http://localhost:8080/prometheus</a> " +
                     "to see the metrics"
             )
-        })
+        }
     }
 
     startJettyServer(

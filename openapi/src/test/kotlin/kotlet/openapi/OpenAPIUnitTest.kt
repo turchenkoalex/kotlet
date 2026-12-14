@@ -104,6 +104,17 @@ class OpenAPIUnitTest {
                             "schema" : {
                               "type" : "object",
                               "properties" : {
+                                "id" : {
+                                  "type" : "integer",
+                                  "format" : "int32"
+                                },
+                                "title" : {
+                                  "type" : "string"
+                                },
+                                "content" : {
+                                  "type" : "string",
+                                  "nullable" : true
+                                },
                                 "comments" : {
                                   "type" : "object",
                                   "additionalProperties" : {
@@ -120,17 +131,6 @@ class OpenAPIUnitTest {
                                     "description" : "Comment on a post"
                                   },
                                   "description" : "Map of class kotlet.openapi.Comment"
-                                },
-                                "content" : {
-                                  "type" : "string",
-                                  "nullable" : true
-                                },
-                                "id" : {
-                                  "type" : "integer",
-                                  "format" : "int32"
-                                },
-                                "title" : {
-                                  "type" : "string"
                                 }
                               },
                               "description" : "Blog post"
@@ -147,18 +147,18 @@ class OpenAPIUnitTest {
                 "/post/{postId}/comments/{commentId}" : {
                   "post" : {
                     "parameters" : [ {
-                      "name" : "commentId",
+                      "name" : "postId",
                       "in" : "path",
-                      "description" : "Comment ID",
+                      "description" : "Post ID",
                       "required" : true,
                       "schema" : {
                         "type" : "integer",
                         "format" : "int32"
                       }
                     }, {
-                      "name" : "postId",
+                      "name" : "commentId",
                       "in" : "path",
-                      "description" : "Post ID",
+                      "description" : "Comment ID",
                       "required" : true,
                       "schema" : {
                         "type" : "integer",

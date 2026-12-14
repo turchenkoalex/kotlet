@@ -14,12 +14,12 @@ class SerializerUnitTest {
         Serializer.serializeToStream(obj, stream)
 
         val json = stream.toString(Charsets.UTF_8)
-        assertEquals("{\"name\":\"test\",\"number\":99}", json)
+        assertEquals("""{"name":"test","number":99}""", json)
     }
 
     @Test
     fun `deserialize test`() {
-        val stream = ByteArrayInputStream("{\"name\":\"test\",\"number\":99}".toByteArray(Charsets.UTF_8))
+        val stream = ByteArrayInputStream("""{"name":"test","number":99}""".toByteArray(Charsets.UTF_8))
         val obj = Serializer.deserialize(stream, SimpleObject::class.java)
         assertEquals(SimpleObject(name = "test", number = 99), obj)
     }

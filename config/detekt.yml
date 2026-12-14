@@ -24,5 +24,7 @@ style:
     max: 10
   ThrowsCount:
     max: 10
+
+standard-library:
   UseRequire:
     active: false
