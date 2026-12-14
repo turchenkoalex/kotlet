@@ -20,7 +20,7 @@ class MetricsScrapeUnitTest {
         val route = Kotlet.routing {
             installMetrics(collector)
 
-            get("/", {})
+            get("/") {}
 
             installMetricsScrape {
                 path = "/metrics"

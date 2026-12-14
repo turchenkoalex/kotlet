@@ -1,7 +1,6 @@
 package kotlet.openapi.dsl
 
 import io.swagger.v3.oas.models.Operation
-import io.swagger.v3.oas.models.media.Content
 import io.swagger.v3.oas.models.parameters.RequestBody
 import kotlin.reflect.KClass
 

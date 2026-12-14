@@ -9,7 +9,7 @@ import kotlin.test.Test
 class HttpCallUnitTest {
     @Test
     fun `receiveBody must returns deserialized object`() {
-        val data = "{\"name\":\"test\"}".toByteArray(Charsets.UTF_8)
+        val data = """{"name":"test"}""".toByteArray(Charsets.UTF_8)
         val call = Mocks.httpCall(method = HttpMethod.GET, data = data)
         val obj = call.receiveBody<SimpleBody>()
         assertEquals(SimpleBody(name = "test"), obj)
@@ -21,7 +21,7 @@ class HttpCallUnitTest {
         call.respondJson(SimpleBody(name = "test"))
 
         assertEquals("application/json", call.rawResponse.contentType)
-        assertEquals("{\"name\":\"test\"}", String(call.responseData))
+        assertEquals("""{"name":"test"}""", String(call.responseData))
 
         verify {
             call.rawResponse.contentType = "application/json"
