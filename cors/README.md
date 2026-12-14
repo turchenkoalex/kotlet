@@ -3,7 +3,7 @@
 ## Installation
 
 ```kotlin
-implementation("io.github.turchenkoalex:kotlet-cors:0.119.0")
+implementation("io.github.turchenkoalex:kotlet-cors:0.122.0")
 ```
 
 ## Configuration
