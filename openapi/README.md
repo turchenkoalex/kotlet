@@ -3,7 +3,7 @@
 ## Installation
 
 ```kotlin
-implementation("io.github.turchenkoalex:kotlet-openapi:0.119.0")
+implementation("io.github.turchenkoalex:kotlet-openapi:0.120.0")
 ```
 
 ## Configuration
