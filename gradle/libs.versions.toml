@@ -1,6 +1,6 @@
 [versions]
 auth0-jwt = "4.6.2"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 jakarta = "6.1.0"
 jetty = "12.1.15"
 kotlin = "2.4.21"
