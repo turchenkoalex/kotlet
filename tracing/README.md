@@ -3,7 +3,7 @@
 ## Installation
 
 ```kotlin
-implementation("io.github.turchenkoalex:kotlet-tracing:0.119.0")
+implementation("io.github.turchenkoalex:kotlet-tracing:0.121.0")
 ```
 
 ## Configuration
