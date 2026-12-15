@@ -192,19 +192,22 @@ internal object RouteHelpers {
 
         // All segments were consumed
         return if (parameters == null) {
-            RouteMatchResult.MATCH_WITH_EMPTY_PARAMETERS
+            RouteMatchResult.Match.EMPTY
         } else {
             RouteMatchResult.Match(parameters)
         }
     }
 
+    // Do not reference subtypes from a companion object of this type: such a cycle between static initializers
+    // can deadlock concurrent first requests. Constants must live in the subtype itself.
     sealed interface RouteMatchResult {
-        data class Match(val parameters: Map<String, String>) : RouteMatchResult
-        data object Failure : RouteMatchResult
-
-        companion object {
-            val MATCH_WITH_EMPTY_PARAMETERS = Match(emptyMap())
+        data class Match(val parameters: Map<String, String>) : RouteMatchResult {
+            companion object {
+                val EMPTY = Match(emptyMap())
+            }
         }
+
+        data object Failure : RouteMatchResult
     }
 }
 

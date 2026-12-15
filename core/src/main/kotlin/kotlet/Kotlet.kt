@@ -87,7 +87,7 @@ object Kotlet {
 
         return RoutingHandlerImpl(
             routesMatcher = routesMatcher,
-            errorsHandler = errorsHandler ?: ErrorsHandler.DEFAULT
+            errorsHandler = errorsHandler ?: DefaultErrorsHandler
         )
     }
 
