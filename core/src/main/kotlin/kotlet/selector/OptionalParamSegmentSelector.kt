@@ -20,7 +20,7 @@ internal class OptionalParamSegmentSelector(internal val parameterName: String) 
             )
         } else if (segmentIndex == pathSegments.size) {
             // if path is just /user
-            EvaluationResult.SuccessWithZeroIncrement
+            EvaluationResult.Success.WithZeroIncrement
         } else {
             EvaluationResult.Failure
         }

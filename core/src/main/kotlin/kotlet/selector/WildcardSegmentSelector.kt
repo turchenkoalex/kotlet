@@ -10,7 +10,7 @@ internal object WildcardSegmentSelector : Selector {
         // Wildcard selector matches any string
         // Only check here – boundaries check
         return if (segmentIndex < pathSegments.size) {
-            EvaluationResult.SuccessWithOneIncrement
+            EvaluationResult.Success.WithOneIncrement
         } else {
             EvaluationResult.Failure
         }

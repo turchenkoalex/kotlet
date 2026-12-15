@@ -57,14 +57,13 @@ interface ErrorsHandler {
 
     companion object {
         private val log = Logger.getLogger(ErrorsHandler::class.qualifiedName)
-
-        /**
-         * Default implementation of [ErrorsHandler].
-         */
-        internal val DEFAULT = object : ErrorsHandler {
-            override fun toString(): String {
-                return "DefaultErrorsHandler"
-            }
-        }
     }
 }
+
+/**
+ * Default implementation of [ErrorsHandler].
+ *
+ * It is intentionally not a constant in the companion object of [ErrorsHandler]: an interface with default methods
+ * is initialized together with its implementations, so such a reference would make a class initialization cycle.
+ */
+internal data object DefaultErrorsHandler : ErrorsHandler

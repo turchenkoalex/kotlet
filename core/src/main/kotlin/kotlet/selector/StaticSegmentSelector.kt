@@ -8,7 +8,7 @@ internal class StaticSegmentSelector(val staticSegment: String) : Selector {
         request: HttpServletRequest, pathSegments: List<String>, segmentIndex: Int
     ): EvaluationResult {
         return if (staticSegment == pathSegments.getOrNull(segmentIndex)) {
-            EvaluationResult.SuccessWithOneIncrement
+            EvaluationResult.Success.WithOneIncrement
         } else {
             EvaluationResult.Failure
         }
