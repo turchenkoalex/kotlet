@@ -3,7 +3,7 @@
 ## Installation
 
 ```kotlin
-implementation("io.github.turchenkoalex:kotlet-json:0.122.0")
+implementation("io.github.turchenkoalex:kotlet-json:0.123.0")
 ```
 
 ## Configuration
